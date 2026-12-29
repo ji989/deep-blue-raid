@@ -1,0 +1,63 @@
+name: Deploy game to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch latest game build
+        env:
+          GAME_PACKAGE: https://aka.doubaocdn.com/s/o4Z0IQ1sUF
+        run: |
+          set -euo pipefail
+          curl -fsSL "$GAME_PACKAGE" -o /tmp/game.zip
+          rm -rf assets
+          unzip -oq /tmp/game.zip -d .
+          test -f index.html
+          du -sh index.html assets
+
+      - name: Commit build into repository
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html assets
+          if git diff --cached --quiet; then
+            echo "build unchanged"
+          else
+            git commit -m "chore: sync game build"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
