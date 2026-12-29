@@ -22,7 +22,7 @@ jobs:
 
       - name: Fetch latest game build
         env:
-          GAME_PACKAGE: https://aka.doubaocdn.com/s/o4Z0IQ1sUF
+          GAME_PACKAGE: https://aka.doubaocdn.com/s/E1vFB5mXhK
         run: |
           set -euo pipefail
           curl -fsSL "$GAME_PACKAGE" -o /tmp/game.zip
