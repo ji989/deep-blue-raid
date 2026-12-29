@@ -1,0 +1,17 @@
+{
+  "id": "tail-outlet",
+  "space": {
+    "kind": "image-pixel",
+    "width": 339,
+    "height": 520
+  },
+  "version": 1,
+  "geometry": {
+    "kind": "point-set",
+    "points": [
+      167.89,
+      470.701
+    ]
+  },
+  "semantic": "潜航器尾部两个喷口之间的中心点，用于生成推进尾迹"
+}
