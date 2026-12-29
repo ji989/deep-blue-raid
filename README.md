@@ -6,6 +6,7 @@
 
 https://ji989.github.io/deep-blue-raid/
 
+> 站点的 GitHub Pages 源需在仓库设置里选 “GitHub Actions” 一次，之后由工作流自动发布。
 > 国内访问 GitHub Pages 偶尔会慢，打不开时可以换用豆包托管镜像。
 
 ## 操作
